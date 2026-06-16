@@ -1,0 +1,46 @@
+{
+  "name": "imagepipeline",
+  "version": "0.3.0",
+  "description": "Official TypeScript/JavaScript SDK for the ImagePipeline API",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.esm.json && tsc -p tsconfig.cjs.json && tsc -p tsconfig.types.json",
+    "postbuild": "node -e \"const fs=require('fs');fs.writeFileSync('dist/esm/package.json',JSON.stringify({type:'module'}));fs.writeFileSync('dist/cjs/package.json',JSON.stringify({type:'commonjs'}))\"",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
+    "lint": "eslint src/ --ext .ts",
+    "clean": "node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true})\"",
+    "prepublishOnly": "npm run clean && npm run build"
+  },
+  "keywords": ["imagepipeline", "ai", "image-generation", "image-editing", "virtual-try-on", "fashion", "ecommerce", "sdk"],
+  "author": "Model Pipeline AI, Inc.",
+  "license": "MIT",
+  "homepage": "https://www.imagepipeline.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Model-Pipelines/imagepipeline-typescript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Model-Pipelines/imagepipeline-typescript/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "files": ["dist/", "LICENSE", "README.md"],
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^22.0.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.4",
+    "typescript": "^5.4.5"
+  }
+}
