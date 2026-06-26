@@ -12,7 +12,7 @@ import { Job, JobOptions, UploadResult, jobFromResponse } from "./types.js";
 const DEFAULT_BASE_URL = "https://api.imagepipeline.io";
 const DEFAULT_POLL_INTERVAL = 3_000;
 const DEFAULT_TIMEOUT = 300_000;
-const SDK_VERSION = "0.3.0";
+const SDK_VERSION = "0.4.0";
 
 export class Transport {
   private readonly baseUrl: string;
@@ -114,14 +114,18 @@ export class Transport {
     }
     if (resp.status === 204) return {};
     if (!resp.ok) {
-      let detail = resp.statusText;
+      // The API returns { error, error_code, message, ... } at the top level.
+      // Fall back to the legacy `detail` key, then the status text.
+      let message = resp.statusText;
+      let errorCode: string | null = null;
       try {
         const json = (await resp.json()) as Record<string, unknown>;
-        detail = String(json["detail"] ?? detail);
+        message = String(json["message"] ?? json["error"] ?? json["detail"] ?? message);
+        errorCode = (json["error_code"] as string) ?? null;
       } catch {
         // ignore JSON parse error
       }
-      throw new APIError(resp.status, detail);
+      throw new APIError(resp.status, message, errorCode);
     }
     return resp.json() as Promise<Record<string, unknown>>;
   }

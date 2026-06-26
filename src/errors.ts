@@ -51,10 +51,16 @@ export class JobTimeoutError extends ImagePipelineError {
 
 export class APIError extends ImagePipelineError {
   readonly statusCode: number;
+  /**
+   * Stable machine-readable code from the API body, e.g. `"INVALID_PARAMETERS"`,
+   * `"INSUFFICIENT_BALANCE"`, `"NOT_FOUND"`. `null` if the body had no error_code.
+   */
+  readonly errorCode: string | null;
 
-  constructor(statusCode: number, message: string) {
+  constructor(statusCode: number, message: string, errorCode: string | null = null) {
     super(`HTTP ${statusCode}: ${message}`);
     this.name = "APIError";
     this.statusCode = statusCode;
+    this.errorCode = errorCode;
   }
 }

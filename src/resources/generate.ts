@@ -51,7 +51,7 @@ export class GenerateResource {
   constructor(private readonly t: Transport) {}
 
   /**
-   * Generate an image from a text prompt using Z-Image Turbo.
+   * Generate an image from a text prompt.
    * @example
    * const result = await ip.generate.image({ prompt: "sunset over tokyo" });
    * console.log(result.url);

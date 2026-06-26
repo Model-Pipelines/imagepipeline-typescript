@@ -135,4 +135,12 @@ export class ImagePipeline {
     this.upload = new UploadResource(this._transport);
     this.segment = new SegmentResource(this._transport);
   }
+
+  /**
+   * Fetch the current account: plan, remaining balance, and the operations this
+   * API key is allowed to use. Useful as a preflight check before expensive calls.
+   */
+  async account(): Promise<Record<string, unknown>> {
+    return this._transport.get("/v1/user/details");
+  }
 }

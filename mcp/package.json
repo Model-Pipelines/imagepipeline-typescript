@@ -1,0 +1,43 @@
+{
+  "name": "@imagepipeline/mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol (MCP) server for the ImagePipeline API — exposes image generation, editing, try-on, background, and branding as agent tools.",
+  "type": "module",
+  "bin": {
+    "imagepipeline-mcp": "./dist/index.js"
+  },
+  "main": "./dist/index.js",
+  "files": ["dist/", "README.md"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": ["mcp", "model-context-protocol", "imagepipeline", "ai", "agent", "tools", "image-generation"],
+  "author": "Model Pipeline AI, Inc.",
+  "license": "MIT",
+  "homepage": "https://www.imagepipeline.io",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Model-Pipelines/imagepipeline-typescript.git",
+    "directory": "mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/Model-Pipelines/imagepipeline-typescript/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@imagepipeline/sdk": "^0.4.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.4.5"
+  }
+}

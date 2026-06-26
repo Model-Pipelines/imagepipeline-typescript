@@ -193,7 +193,7 @@ export class BackgroundResource {
   }
 
   /**
-   * Remove the background from an image using BiRefNet (best-in-class for hair and fine edges).
+   * Remove the background from an image (great with hair and fine edges).
    *
    * Always returns a transparent PNG cutout (`job.cutoutUrl`). When `recolor` is provided,
    * also returns a flat-background composite (`job.url`).

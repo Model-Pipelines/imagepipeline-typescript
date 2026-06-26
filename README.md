@@ -5,17 +5,40 @@ Official TypeScript/JavaScript SDK for the [ImagePipeline API](https://docs.imag
 ## Installation
 
 ```bash
-npm install imagepipeline
+npm install @imagepipeline/sdk
 # or
-pnpm add imagepipeline
+pnpm add @imagepipeline/sdk
 # or
-yarn add imagepipeline
+yarn add @imagepipeline/sdk
 ```
+
+## Use with an AI agent (MCP)
+
+Driving ImagePipeline from an AI agent (Claude Desktop, Claude Code, or any [MCP](https://modelcontextprotocol.io) client)? Use the companion **[`@imagepipeline/mcp`](https://www.npmjs.com/package/@imagepipeline/mcp)** server — it exposes generation, editing, try-on, background, branding, and upload as agent tools. Each tool blocks until the job finishes and returns the result URL, cost, and a machine-readable `error_code`.
+
+```bash
+npm install -g @imagepipeline/mcp
+```
+
+Add it to your MCP client config (e.g. `claude_desktop_config.json`):
+
+```json
+{
+  "mcpServers": {
+    "imagepipeline": {
+      "command": "imagepipeline-mcp",
+      "env": { "IMAGEPIPELINE_API_KEY": "ip_live_xxxxxxxxxxxx" }
+    }
+  }
+}
+```
+
+See the [`@imagepipeline/mcp` README](https://www.npmjs.com/package/@imagepipeline/mcp) for the full tool list, and [AGENTS.md](https://github.com/Model-Pipelines/imagepipeline-typescript/blob/main/AGENTS.md) for agent usage tips.
 
 ## Quick Start
 
 ```typescript
-import { ImagePipeline } from "imagepipeline";
+import { ImagePipeline } from "@imagepipeline/sdk";
 
 const ip = new ImagePipeline("ip_live_xxxxxxxxxxxx");
 
@@ -167,7 +190,7 @@ import {
   JobFailedError,
   JobTimeoutError,
   APIError,
-} from "imagepipeline";
+} from "@imagepipeline/sdk";
 
 try {
   const result = await ip.generate.image({ prompt: "test" });
@@ -181,7 +204,9 @@ try {
   } else if (err instanceof JobTimeoutError) {
     console.error(`Timed out after ${err.timeout}ms`);
   } else if (err instanceof APIError) {
-    console.error(`HTTP ${err.statusCode} error`);
+    // err.errorCode is the stable machine-readable code, e.g. "INSUFFICIENT_BALANCE",
+    // "INVALID_PARAMETERS", "NOT_FOUND" — use it for programmatic handling.
+    console.error(`HTTP ${err.statusCode} (${err.errorCode}): ${err.message}`);
   }
 }
 ```
